@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DocMind — Documents, Unlocked.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ─── Mobile Toggle ─── -->
+  <button class="mobile-toggle" id="menuToggle">☰</button>
+
+  <!-- ─── Sidebar ─── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">D</div>
+      <div>
+        <div class="logo-text">DocMind</div>
+        <div class="logo-sub">Documents, unlocked.</div>
+      </div>
+    </div>
+
+    <!-- Upload Section -->
+    <div class="sidebar-section">
+      <div class="sidebar-label">Documents</div>
+      <div class="upload-zone" id="uploadZone">
+        <div class="upload-icon" id="uploadIcon">📄</div>
+        <div class="upload-text" id="uploadText">Upload PDF</div>
+        <div class="upload-hint">Click or drag &amp; drop</div>
+      </div>
+      <input type="file" id="pdfInput" class="hidden-input" accept=".pdf">
+      <div id="processingIndicator" class="processing-overlay" style="display:none;">
+        <div class="processing-spinner"></div>
+        <div class="processing-text">Processing document...</div>
+      </div>
+    </div>
+
+    <!-- Active Document -->
+    <div class="doc-card" id="docCard">
+      <div class="doc-info">
+        <div class="doc-icon">PDF</div>
+        <div>
+          <div class="doc-name" id="docName">document.pdf</div>
+          <div class="doc-meta" id="docMeta">0 chunks · Ready</div>
+        </div>
+      </div>
+      <div class="doc-actions">
+        <button class="btn-sm danger" id="resetBtn">✕ Clear</button>
+      </div>
+    </div>
+
+    <!-- How It Works -->
+    <div class="sidebar-section" style="margin-top: auto;">
+      <div class="sidebar-label">How It Works</div>
+      <div class="hiw-list">
+        <div class="hiw-item">
+          <div class="hiw-num">1</div>
+          <div class="hiw-text">Upload a PDF — it's split into chunks</div>
+        </div>
+        <div class="hiw-item">
+          <div class="hiw-num">2</div>
+          <div class="hiw-text">Indexed by FAISS (meaning) + BM25 (keywords)</div>
+        </div>
+        <div class="hiw-item">
+          <div class="hiw-num">3</div>
+          <div class="hiw-text">Charts &amp; tables parsed via Gemini Vision</div>
+        </div>
+        <div class="hiw-item">
+          <div class="hiw-num">4</div>
+          <div class="hiw-text">Llama-3 answers from context with page citations</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      Built with FastAPI · FAISS · BM25 · Groq · Gemini
+    </div>
+  </aside>
+
+  <!-- ─── Main Content ─── -->
+  <main class="main">
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <div>
+        <h1>Doc<span>Mind</span></h1>
+        <p id="subtitle">Upload a PDF to start asking questions</p>
+      </div>
+      <div class="status-badge">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">Ready</span>
+      </div>
+    </div>
+
+    <!-- Upload View (landing page) -->
+    <div class="upload-view" id="uploadView">
+      <div class="landing-card">
+        <div class="landing-icon">🔍</div>
+        <h2>Ask Questions About Your PDFs</h2>
+        <p>Upload research papers, reports, or any PDF — DocMind reads the text, charts, and tables, then answers your questions with page citations.</p>
+        <div class="feature-grid">
+          <div class="feature-item">
+            <div class="fi-icon">🔎</div>
+            <div class="fi-label">Hybrid Search</div>
+          </div>
+          <div class="feature-item">
+            <div class="fi-icon">📊</div>
+            <div class="fi-label">Chart Vision</div>
+          </div>
+          <div class="feature-item">
+            <div class="fi-icon">📑</div>
+            <div class="fi-label">Page Citations</div>
+          </div>
+        </div>
+        <button class="landing-btn" id="landingUploadBtn">Upload a PDF →</button>
+      </div>
+    </div>
+
+    <!-- Chat View -->
+    <div class="chat-view" id="chatView">
+      <div class="chat-container">
+        <div class="chat-messages" id="chatMessages">
+          <div class="welcome-msg" id="welcomeMsg">
+            <div class="w-icon">💬</div>
+            <p>Document ready. Ask your first question.</p>
+          </div>
+        </div>
+        <div class="chat-input-area">
+          <div class="input-wrapper">
+            <textarea class="chat-input" id="messageInput" placeholder="Ask a question about the document..." rows="1"></textarea>
+            <button class="send-btn" id="sendBtn">➤</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
