@@ -1,7 +1,6 @@
 """
-DocMind — Multimodal RAG Document Assistant
-Built from QueryDoc (hybrid search, re-ranking, query rewriting)
-+ InsightLense (FastAPI, Gemini Vision, LlamaParse, production setup)
+DocMind — Intelligent Document Q&A
+FastAPI-based multimodal RAG system for querying PDFs with text, charts, and tables.
 """
 
 __version__ = "1.0.0"
